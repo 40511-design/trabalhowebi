@@ -1,0 +1,213 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top,#7b2cbf 0%,transparent 40%),
+    radial-gradient(circle at right,#00b4d8 0%,transparent 30%),
+    radial-gradient(circle at left,#ff4d6d 0%,transparent 30%),
+    #090909;
+
+    color:white;
+}
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:40px 20px;
+    background:rgba(0,0,0,.5);
+    backdrop-filter:blur(10px);
+    border-bottom:2px solid #9d4edd;
+    box-shadow:0 0 30px rgba(157,78,221,.3);
+}
+
+.logo{
+    width: 260px;
+    height:260px;
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:4px solid #9d4edd;
+
+    box-shadow:
+        0 0 20px #9d4edd,
+        0 0 50px rgba(157,78,221,.6);
+
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+.logo:hover{
+    transform:scale(1.08);
+}
+
+h1{
+    font-size:4rem;
+    letter-spacing:5px;
+    font-weight:900;
+
+    background:linear-gradient(
+        90deg,
+        #ff4d6d,
+        #9d4edd,
+        #00e5ff
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,.3),
+        0 0 20px rgba(157,78,221,.5);
+}
+
+/* CONTAINER */
+
+.games-container{
+    max-width:1500px;
+    margin:auto;
+    padding:40px;
+}
+
+.games-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+    gap:25px;
+}
+
+/* CARDS */
+
+.game-card{
+    height:180px;
+
+    background:
+    linear-gradient(
+        145deg,
+        #232323,
+        #151515
+    );
+
+    border-radius:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:1.3rem;
+    font-weight:700;
+
+    border:2px solid rgba(255,255,255,.08);
+
+    position:relative;
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+/* brilho interno */
+
+.game-card::before{
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+    linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+    );
+
+    top:-50%;
+    left:-50%;
+
+    transform:rotate(25deg);
+    transition:.6s;
+}
+
+.game-card:hover::before{
+    left:100%;
+}
+
+.game-card:hover{
+    transform:
+        translateY(-8px)
+        scale(1.03);
+
+    border-color:#9d4edd;
+
+    box-shadow:
+        0 0 20px #9d4edd,
+        0 0 40px rgba(157,78,221,.5);
+}
+
+/* cores alternadas */
+
+.game-card:nth-child(3n){
+    border-color:#00e5ff55;
+}
+
+.game-card:nth-child(4n){
+    border-color:#ff4d6d55;
+}
+
+.game-card:nth-child(5n){
+    border-color:#9d4edd55;
+}
+
+/* SCROLL */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#9d4edd;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#c77dff;
+}
+#search{
+    width:100%;
+    max-width:500px;
+
+    margin:0 auto 40px;
+    display:block;
+
+    padding:15px 20px;
+
+    border:none;
+    border-radius:50px;
+
+    background:#1f1f1f;
+    color:white;
+
+    font-size:1rem;
+}
